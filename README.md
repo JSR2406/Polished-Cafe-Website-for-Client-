@@ -1,31 +1,9 @@
 # Coffee Shop · Client Website Prototype
 
-A polished coffee storefront with a product catalog, product details, a cart interface, and responsive navigation. Product content is represented in application data.
+Dark editorial coffee catalog with four existing sample products and local selection UI. This is a reviewer prototype: no purchase, payment, order, contact, inventory, shipping, API or fulfilment. Prices are static sample values; subtotal calculated in cents from the fixed catalog. No customer inputs, external submission or storage. Limits: 10 units/SKU and 20 items total. Invalid IDs and unexpected fields rejected.
 
-`TypeScript` · `React` · `Vite` · `Tailwind CSS` · `Motion`
+Product imagery retains the existing Unsplash URLs as presentation-only assets: browsers may retrieve these images from that host, with no referrer; no provider API or account is used. Remote fonts removed; system serif/sans preserve design. A local code-native coffee illustration appears if image requests fail. The built document limits image origins and denies data connections. No publishing, contact with the client, or real order tested.
 
-## Engineering map
+Keyboard/product buttons, native modal navigation (close/Escape), skip link, focus indication, reduced-motion styling, responsive selection controls and explicit demo wording are included; no accessibility certification claimed. Featured Ethiopia text remains editorial, no misleading link to the unrelated Colombia product.
 
-| Path | Responsibility |
-| --- | --- |
-| [`src/App.tsx`](src/App.tsx) | Catalog, product/cart state and interface |
-| [`src/index.css`](src/index.css) | Styles |
-| [`src/main.tsx`](src/main.tsx) | React entry point |
-| [`package.json`](package.json) | Build scripts |
-
-## Local development
-
-Install Node.js and npm, then from the repository root:
-
-```bash
-npm ci
-npm run dev
-```
-
-Open the local address printed by the development server. Verify the production bundle with `npm run build`.
-
-[Hosted preview](https://polished-cafe-website-for-client.vercel.app). The cart UI is a frontend prototype; payment, fulfilment, and inventory integrations are not confirmed. Run `npm run lint` for the configured TypeScript check.
-
-## Contributing
-
-Review the implementation before proposing changes. Keep changes scoped to the UI, state management, or build configuration, include a reproducible example or validation step, and submit a pull request against the default branch. Never commit credentials or real user data.
+Run `npm ci --ignore-scripts`, `npm test`, `npm run lint`, `npm run build`, then `npm run preview` on loopback. Optional reproducible local mobile/keyboard smoke: `python scripts/browser-smoke.py` with Python Playwright and local Chromium; it blocks all external requests. Browser smoke was attempted but local Chromium binary unavailable, so browser interactions/device coverage and real commercial APIs are not verified. Fresh unsuppressed dependency audit reported zero vulnerabilities after compatible fixes. Unit tests, TypeScript and production build passed. Existing hosted URL is a separate prior release and is not updated by this draft.
