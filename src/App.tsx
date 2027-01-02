@@ -434,7 +434,7 @@ export default function App() {
 
 const ProductCard: React.FC<{ product: Product; onClick: () => void }> = ({ product, onClick }) => {
   return (
-    <motion.button type="button" aria-label={`View ${product.name}, sample price ${product.price}`} 
+    <motion.button type="button" aria-label={`View ${product.name}, sample price $${product.price}`} 
       whileHover={{ y: -5 }}
       onClick={onClick}
       className="w-[260px] shrink-0 group cursor-pointer text-left"
