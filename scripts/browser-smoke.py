@@ -27,7 +27,7 @@ try:
         raise RuntimeError("Local preview readiness timed out")
     with sync_playwright() as playwright:
         browser = playwright.chromium.launch(
-            executable_path=os.getenv("CHROMIUM_PATH", "/usr/bin/chromium"),
+            executable_path=os.getenv("CHROMIUM_PATH") or ("/usr/bin/chromium" if os.path.isfile("/usr/bin/chromium") else None),
             headless=True,
             args=["--no-sandbox", "--disable-background-networking", "--no-proxy-server",
                   "--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1"],
